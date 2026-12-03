@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>NovaPlay - trailer</title>
+<style>
+html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}
+#p,#p iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+#dbg{position:fixed;left:12px;bottom:12px;z-index:9;display:none;padding:8px 12px;color:#fff;background:rgba(0,0,0,.65);font:16px Arial,sans-serif}
+</style>
+</head>
+<body>
+<div id="p"></div>
+<div id="dbg"></div>
+<script>
+(function () {
+  var m = location.search.match(/[?&]v=([A-Za-z0-9_-]{6,20})/);
+  var key = m && m[1];
+  var inFrame = (window.parent !== window);
+  var dbg = document.getElementById('dbg');
+  function say(t) { if (!inFrame) { dbg.style.display = 'block'; dbg.textContent = t; } }
+  function send(ev, code) { try { window.parent.postMessage({ np: 'trailer', ev: ev, code: code || 0 }, '*'); } catch (e) {} }
+  if (!key) { say('Falta ?v=CHAVE_DO_YOUTUBE no endereco'); send('error', -1); return; }
+  window.onYouTubeIframeAPIReady = function () {
+    try {
+      new YT.Player('p', {
+        width: '100%', height: '100%', videoId: key,
+        playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, origin: location.origin },
+        events: {
+          onReady: function (e) { send('ready'); say('pronto'); try { e.target.playVideo(); } catch (x) {} },
+          onStateChange: function (e) {
+            if (e.data === 1) { send('playing'); say('tocando'); }
+            else if (e.data === 0) { send('ended'); say('terminou'); }
+          },
+          onError: function (e) { send('error', e.data); say('erro do YouTube ' + e.data); }
+        }
+      });
+    } catch (x) { send('error', -2); say('falha ao criar o player: ' + x.message); }
+  };
+  var s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = function () { send('error', -3); say('nao carregou o iframe_api do YouTube'); };
+  document.head.appendChild(s);
+  say('carregando...');
+})();
+</script>
+</body>
+</html>
