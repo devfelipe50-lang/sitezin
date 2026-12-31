@@ -1,0 +1,36 @@
+{
+ "sections": [
+  {
+   "title": "Teste Nova Play",
+   "tiles": [
+    {
+     "title": "Teste 1",
+     "subtitle": "Nova Play",
+     "image_ratio": "2by3",
+     "image_url": "https://devfelipe50-lang.github.io/sitezin/teste1.png",
+     "action_data": "{\"tipo\": \"filme\", \"id\": 1, \"titulo\": \"Teste 1\"}",
+     "is_playable": false,
+     "position": 1
+    },
+    {
+     "title": "Teste 2",
+     "subtitle": "Nova Play",
+     "image_ratio": "2by3",
+     "image_url": "https://devfelipe50-lang.github.io/sitezin/teste2.png",
+     "action_data": "{\"tipo\": \"filme\", \"id\": 2, \"titulo\": \"Teste 2\"}",
+     "is_playable": false,
+     "position": 2
+    },
+    {
+     "title": "Teste 3",
+     "subtitle": "Nova Play",
+     "image_ratio": "2by3",
+     "image_url": "https://devfelipe50-lang.github.io/sitezin/teste3.png",
+     "action_data": "{\"tipo\": \"filme\", \"id\": 3, \"titulo\": \"Teste 3\"}",
+     "is_playable": false,
+     "position": 3
+    }
+   ]
+  }
+ ]
+}
